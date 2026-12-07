@@ -1,0 +1,190 @@
+/* TEA BELLS MENU DATA */
+
+const categories = [
+    {
+        name: "Bread",
+        images: ["1000271033.jpg", "1000271034.jpg"]
+    },
+    {
+        name: "Starters",
+        images: ["1000271035.jpg", "1000271036.jpg"]
+    },
+    {
+        name: "Meals",
+        images: ["1000271038.jpg"]
+    },
+    {
+        name: "Thali",
+        images: ["1000271039.jpg"]
+    },
+    {
+        name: "Soups & Salad",
+        images: [
+            "1000271040.jpg",
+            "1000271049.jpg",
+            "1000271050.jpg"
+        ]
+    },
+    {
+        name: "Pizza",
+        images: ["1000271041.jpg", "1000271042.jpg"]
+    },
+    {
+        name: "Snacks & Chaat",
+        images: [
+            "1000271043.jpg",
+            "1000271044.jpg",
+            "1000271045.jpg"
+        ]
+    },
+    {
+        name: "Maggie & Momos",
+        images: [
+            "1000271046.jpg",
+            "1000271047.jpg",
+            "1000271048.jpg"
+        ]
+    },
+    {
+        name: "Combos under 199",
+        images: ["1000271051.jpg"]
+    },
+    {
+        name: "Beverages",
+        images: ["1000271052.jpg"]
+    },
+    {
+        name: "Chaap",
+        images: ["1000271054.jpg"]
+    }
+];
+
+
+/* OPENING LOGO ANIMATION */
+
+window.addEventListener("load", function () {
+
+    const intro = document.getElementById("intro");
+
+    setTimeout(() => {
+        intro.classList.add("open");
+    }, 500);
+
+    setTimeout(() => {
+        intro.classList.add("hide");
+    }, 2200);
+
+    setTimeout(() => {
+        intro.style.display = "none";
+    }, 3300);
+
+});
+
+
+/* CREATE THE 11 CLICKABLE WHEEL BUTTONS */
+
+const wheel = document.getElementById("menuWheel");
+
+const wheelButtons = [];
+
+categories.forEach((category, index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "category-button";
+    button.textContent = category.name;
+    button.type = "button";
+
+    const angle = (360 / categories.length) * index - 90;
+
+    button.style.setProperty("--angle", `${angle}deg`);
+
+    wheel.appendChild(button);
+
+    wheelButtons.push(button);
+
+    button.addEventListener("click", function () {
+        showCategory(category);
+    });
+
+});
+
+
+/* ADJUST WHEEL FOR DIFFERENT SCREEN SIZES */
+
+function adjustWheel() {
+
+    const container = document.querySelector(".wheel-container");
+
+    const radius = container.offsetWidth * 0.405;
+
+    wheelButtons.forEach(button => {
+        button.style.setProperty("--radius", `${radius}px`);
+    });
+
+}
+
+window.addEventListener("resize", adjustWheel);
+
+adjustWheel();
+
+
+/* DISPLAY SELECTED CATEGORY */
+
+function showCategory(category) {
+
+    const menuSection = document.querySelector(".menu-section");
+    const menuDisplay = document.getElementById("menuDisplay");
+
+    const title = document.getElementById("categoryTitle");
+    const imagesContainer = document.getElementById("menuImages");
+
+    title.textContent = category.name;
+
+    imagesContainer.innerHTML = "";
+
+    category.images.forEach((imageName, index) => {
+
+        const card = document.createElement("div");
+        card.className = "menu-card";
+
+        const image = document.createElement("img");
+
+        image.src = imageName;
+        image.alt = `${category.name} menu ${index + 1}`;
+        image.loading = "lazy";
+
+        card.appendChild(image);
+        imagesContainer.appendChild(card);
+
+    });
+
+    menuSection.style.display = "none";
+
+    menuDisplay.classList.add("active");
+
+    menuDisplay.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+
+/* BACK TO THE MENU WHEEL */
+
+document.getElementById("backButton").addEventListener("click", function () {
+
+    const menuSection = document.querySelector(".menu-section");
+    const menuDisplay = document.getElementById("menuDisplay");
+
+    menuDisplay.classList.remove("active");
+
+    menuSection.style.display = "block";
+
+    menuSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+});
